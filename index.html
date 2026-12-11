@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Balancing Equations Lab</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff;--good:#4ade80;--bad:#ff8a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:420px;font-family:ui-monospace,Menlo,monospace}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:40%}
+.err{color:var(--bad)}
+.big{font-size:19px;font-weight:600;font-family:ui-monospace,Menlo,monospace}
+.examples button{background:#20242f;color:var(--txt);font-weight:500;padding:6px 10px;margin:4px 4px 0 0;font-size:13px}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Balancing Equations Lab</h1>
+  <p>Type a chemical equation and the page finds the smallest whole-number coefficients that conserve every element, exactly, with no rounding. Built by Amer Karim for Thanawiya chemistry.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Balance an equation</h2>
+    <p class="hint">Write it with an arrow, like H2 + O2 -> H2O. Brackets and formulas as usual: Al2(SO4)3, Ca(OH)2.</p>
+    <div class="row">
+      <label>Equation<input id="eq" type="text" value="C3H8 + O2 -> CO2 + H2O"></label>
+      <button id="btnGo">Balance it</button>
+    </div>
+    <div class="out" id="out"></div>
+    <div class="examples" id="examples"></div>
+  </section>
+  <section class="card">
+    <h2>How it works, and why it is exact</h2>
+    <p class="hint">Each element gives one equation: the atoms on the left must equal the atoms on the right. The page solves that set of equations in exact fractions, not decimals, and then scales the answer to the smallest whole numbers. So a balance it gives is a balance that is exactly right, and an equation with no single balance is refused rather than approximated.</p>
+    <div class="out" id="outWhy"></div>
+  </section>
+</main>
+<footer>Amer Karim · balancing equations · exact whole-number coefficients, and a reason when there is no answer.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function table(el, rows){ var h = '<table>'; for (var i = 0; i < rows.length; i++) h += '<tr><td>' + rows[i][0] + '</td><td>' + rows[i][1] + '</td></tr>'; el.innerHTML = h + '</table>'; }
+function run(eq){
+  var r = BalanceLib.balance(eq);
+  if (!r.ok) { fail($('out'), r.reason); return; }
+  table($('out'), [
+    ['Balanced equation', '<span class="big">' + r.text + '</span>'],
+    ['Coefficients', r.coefficients.join(' : ')],
+    ['Elements checked', r.elements.join(', ')],
+    ['Check', 'the atoms of every element are the same on both sides']
+  ]);
+}
+$('btnGo').onclick = function(){ run($('eq').value); };
+var examples = ["H2 + O2 -> H2O", "CH4 + O2 -> CO2 + H2O", "Al + H2SO4 -> Al2(SO4)3 + H2", "Ca(OH)2 + HCl -> CaCl2 + H2O", "KClO3 -> KCl + O2", "Fe + O2 -> Fe2O3"];
+$('examples').innerHTML = examples.map(function (e, i) { return '<button data-i="' + i + '">' + e + '</button>'; }).join('');
+$('examples').onclick = function (ev) {
+  var i = ev.target.getAttribute('data-i');
+  if (i === null) return;
+  $('eq').value = examples[Number(i)];
+  run($('eq').value);
+};
+$('btnGo').onclick();
+</script>
+</body>
+</html>
