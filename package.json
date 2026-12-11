@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-balancing-equations-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Balance chemical equations with exact whole-number coefficients, by Amer Karim",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
