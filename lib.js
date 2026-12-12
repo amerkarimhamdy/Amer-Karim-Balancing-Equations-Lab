@@ -7,7 +7,7 @@
 
   // Exact fractions on BigInt, so a balance is exact and never a rounded guess.
   function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { var t = a % b; a = b; b = t; } return a; }
-  function frac(n, d) { d = d === undefined ? 1n : d; if (d === 0n) throw new Error('قسمة على صفر'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+  function frac(n, d) { d = d === undefined ? 1n : d; if (d === 0n) throw new Error('divide by zero'); if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
   function fadd(a, b) { return frac(a.n * b.d + b.n * a.d, a.d * b.d); }
   function fsub(a, b) { return frac(a.n * b.d - b.n * a.d, a.d * b.d); }
   function fmul(a, b) { return frac(a.n * b.n, a.d * b.d); }
