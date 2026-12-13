@@ -1,5 +1,8 @@
 # Amer Karim — Balancing Equations Lab
 
+The page is Arabic throughout: heading, labels, hints, the result rows, the example buttons and every
+refusal message. Formulas and the arrow stay Latin, inside left-to-right spans.
+
 Type a chemical equation and the page finds the smallest whole-number
 coefficients that conserve every element, exactly.
 

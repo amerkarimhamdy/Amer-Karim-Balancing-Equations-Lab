@@ -19,7 +19,7 @@
   // Element counts for one species, e.g. Ca(OH)2 -> {Ca:1, O:2, H:2}
   function counts(formula) {
     var s = String(formula).replace(/\s+/g, '');
-    if (!s) return { ok: false, reason: 'There is an empty species in the equation.' };
+    if (!s) return { ok: false, reason: 'هناك مادة فارغة في المعادلة.' };
     var pos = 0;
     function readNumber() { var st = pos; while (pos < s.length && /[0-9]/.test(s.charAt(pos))) pos++; return pos > st ? Number(s.slice(st, pos)) : 1; }
     function group() {
@@ -30,15 +30,15 @@
           pos++;
           var inner = group();
           if (!inner.ok) return inner;
-          if (s.charAt(pos) !== ')') return { ok: false, reason: 'A bracket is never closed in ' + s + '.' };
+          if (s.charAt(pos) !== ')') return { ok: false, reason: 'قوس لم يُغلق في ' + s + '.' };
           pos++;
           var mult = readNumber();
           Object.keys(inner.counts).forEach(function (k) { local[k] = (local[k] || 0) + inner.counts[k] * mult; });
           continue;
         }
         var m = /^([A-Z][a-z]?)/.exec(s.slice(pos));
-        if (!m) return { ok: false, reason: 'I cannot read "' + ch + '" in ' + s + '.' };
-        if (!ATOMS[m[1]]) return { ok: false, reason: 'The element ' + m[1] + ' is not in my table.' };
+        if (!m) return { ok: false, reason: 'لا أستطيع قراءة "' + ch + '" في ' + s + '.' };
+        if (!ATOMS[m[1]]) return { ok: false, reason: 'العنصر ' + m[1] + ' ليس في جدولي.' };
         pos += m[1].length;
         local[m[1]] = (local[m[1]] || 0) + readNumber();
       }
@@ -46,7 +46,7 @@
     }
     var r = group();
     if (!r.ok) return r;
-    if (pos !== s.length) return { ok: false, reason: 'Something is left over at "' + s.slice(pos) + '".' };
+    if (pos !== s.length) return { ok: false, reason: 'بقي شيء في "' + s.slice(pos) + '".' };
     return { ok: true, counts: r.counts, formula: s };
   }
 
@@ -59,14 +59,14 @@
   function balance(equation) {
     var eq = String(equation).replace(/[→⇌]/g, '->').replace(/\s+/g, ' ');
     var sides = eq.split('->');
-    if (sides.length !== 2) return { ok: false, reason: 'Write the equation with one arrow, as H2 + O2 -> H2O.' };
+    if (sides.length !== 2) return { ok: false, reason: 'اكتب المعادلة بسهم واحد، مثل H2 + O2 -> H2O.' };
     function list(side) { return side.split('+').map(function (s) { return s.trim(); }).filter(function (s) { return s !== ''; }); }
     var left = list(sides[0]), right = list(sides[1]);
-    if (!left.length || !right.length) return { ok: false, reason: 'Both sides of the arrow need at least one substance.' };
+    if (!left.length || !right.length) return { ok: false, reason: 'كل جانب من السهم يحتاج مادة واحدة على الأقل.' };
     var leftCounts = [], rightCounts = [], i;
     var leftNames = [], rightNames = [];
-    for (i = 0; i < left.length; i++) { var a = species(left[i]); if (!a.ok) return { ok: false, reason: 'Left side, ' + left[i] + ': ' + a.reason }; leftCounts.push(a.counts); leftNames.push(a.formula); }
-    for (i = 0; i < right.length; i++) { var b = species(right[i]); if (!b.ok) return { ok: false, reason: 'Right side, ' + right[i] + ': ' + b.reason }; rightCounts.push(b.counts); rightNames.push(b.formula); }
+    for (i = 0; i < left.length; i++) { var a = species(left[i]); if (!a.ok) return { ok: false, reason: 'الجانب الأيسر، ' + left[i] + ': ' + a.reason }; leftCounts.push(a.counts); leftNames.push(a.formula); }
+    for (i = 0; i < right.length; i++) { var b = species(right[i]); if (!b.ok) return { ok: false, reason: 'الجانب الأيمن، ' + right[i] + ': ' + b.reason }; rightCounts.push(b.counts); rightNames.push(b.formula); }
     var elements = [];
     leftCounts.concat(rightCounts).forEach(function (c) { Object.keys(c).forEach(function (k) { if (elements.indexOf(k) < 0) elements.push(k); }); });
     var cols = left.length + right.length;
@@ -96,7 +96,7 @@
     var free = [];
     for (c = 0; c < cols; c++) if (pivots.indexOf(c) < 0) free.push(c);
     if (free.length !== 1) {
-      return { ok: false, reason: free.length === 0 ? 'That equation only balances with every coefficient zero, so it is not a reaction.' : 'That equation has more than one way to balance it, so I cannot choose for you.' };
+      return { ok: false, reason: free.length === 0 ? 'هذه المعادلة لا تتوازن إلا بجعل كل المعاملات صفرًا، فهي ليست تفاعلًا.' : 'هذه المعادلة لها أكثر من طريقة للتوازن، فلا أختار عنك.' };
     }
     var f0 = free[0], sol = [];
     for (i = 0; i < cols; i++) sol.push(frac(0n));
@@ -108,7 +108,7 @@
     var ints = sol.map(function (x) { return (x.n * lcm) / x.d; });
     var g = ints.reduce(function (acc, v) { return gcd(acc, v); }, 0n);
     if (g !== 0n && g !== 1n) ints = ints.map(function (v) { return v / g; });
-    if (ints.some(function (v) { return v <= 0n; })) return { ok: false, reason: 'Those substances do not balance with positive coefficients; check the formulas.' };
+    if (ints.some(function (v) { return v <= 0n; })) return { ok: false, reason: 'هذه المواد لا تتوازن بمعاملات موجبة؛ تحقق من الصيغ.' };
     var leftCo = ints.slice(0, left.length).map(function (v) { return v.toString(); });
     var rightCo = ints.slice(left.length).map(function (v) { return v.toString(); });
     function show(list, co) {

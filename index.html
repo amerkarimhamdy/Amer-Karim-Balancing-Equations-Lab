@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Balancing Equations Lab</title>
+<title>عامر كريم — معمل موازنة المعادلات | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff;--good:#4ade80;--bad:#ff8a8a}
 *{box-sizing:border-box}
@@ -31,27 +31,27 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
 </head>
 <body>
 <header>
-  <h1>Balancing Equations Lab</h1>
-  <p>Type a chemical equation and the page finds the smallest whole-number coefficients that conserve every element, exactly, with no rounding. Built by Amer Karim for Thanawiya chemistry.</p>
+  <h1>معمل موازنة المعادلات</h1>
+  <p>اكتب معادلة كيميائية فتجد الصفحة أصغر معاملات صحيحة تحفظ كل عنصر، بدقة وبلا تقريب. إعداد المهندس عامر كريم لكيمياء الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>Balance an equation</h2>
-    <p class="hint">Write it with an arrow, like H2 + O2 -> H2O. Brackets and formulas as usual: Al2(SO4)3, Ca(OH)2.</p>
+    <h2>وازن معادلة</h2>
+    <p class="hint">اكتبها بسهم، مثل <span class="ltr">H2 + O2 -> H2O</span>. والأقواس والصيغ كما هي: <span class="ltr">Al2(SO4)3, Ca(OH)2</span>.</p>
     <div class="row">
-      <label>Equation<input id="eq" type="text" value="C3H8 + O2 -> CO2 + H2O"></label>
-      <button id="btnGo">Balance it</button>
+      <label>المعادلة<input id="eq" type="text" value="C3H8 + O2 -> CO2 + H2O"></label>
+      <button id="btnGo">وازنها</button>
     </div>
     <div class="out" id="out"></div>
     <div class="examples" id="examples"></div>
   </section>
   <section class="card">
-    <h2>How it works, and why it is exact</h2>
-    <p class="hint">Each element gives one equation: the atoms on the left must equal the atoms on the right. The page solves that set of equations in exact fractions, not decimals, and then scales the answer to the smallest whole numbers. So a balance it gives is a balance that is exactly right, and an equation with no single balance is refused rather than approximated.</p>
+    <h2>كيف تعمل، ولماذا هي دقيقة</h2>
+    <p class="hint">كل عنصر يعطي معادلة واحدة: ذرات الجانب الأيسر يجب أن تساوي ذرات الجانب الأيمن. وتحل الصفحة هذه المجموعة بكسور مضبوطة لا بأعداد عشرية، ثم تضبط الجواب على أصغر أعداد صحيحة. فالتوازن الذي تعطيه صحيح تمامًا، والمعادلة التي ليس لها توازن واحد تُرفض ولا تُقرَّب.</p>
     <div class="out" id="outWhy"></div>
   </section>
 </main>
-<footer>Amer Karim · balancing equations · exact whole-number coefficients, and a reason when there is no answer.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · موازنة المعادلات · معاملات صحيحة مضبوطة، وسبب واضح عندما لا يوجد جواب.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -61,10 +61,10 @@ function run(eq){
   var r = BalanceLib.balance(eq);
   if (!r.ok) { fail($('out'), r.reason); return; }
   table($('out'), [
-    ['Balanced equation', '<span class="big">' + r.text + '</span>'],
-    ['Coefficients', r.coefficients.join(' : ')],
-    ['Elements checked', r.elements.join(', ')],
-    ['Check', 'the atoms of every element are the same on both sides']
+    ['المعادلة الموزونة', '<span class="big">' + r.text + '</span>'],
+    ['المعاملات', r.coefficients.join(' : ')],
+    ['العناصر المفحوصة', r.elements.join(', ')],
+    ['التحقق', 'ذرات كل عنصر متساوية على الجانبين']
   ]);
 }
 $('btnGo').onclick = function(){ run($('eq').value); };

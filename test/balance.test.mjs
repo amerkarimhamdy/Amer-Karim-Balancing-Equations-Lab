@@ -41,11 +41,11 @@ test("the unicode arrow and extra spaces work too", () => {
 test("an equation that cannot be balanced is refused with a reason", () => {
   const r = B.balance("H2 + O2 -> CO2");
   assert.equal(r.ok, false);
-  assert.match(r.reason, /every coefficient zero|positive coefficients|more than one way/);
+  assert.match(r.reason, /كل المعاملات صفرًا|معاملات موجبة|أكثر من طريقة/);
   assert.equal(B.balance("H2O").ok, false, "no arrow");
   assert.equal(B.balance("-> H2O").ok, false, "nothing on the left");
   assert.equal(B.balance("H2 + -> H2O").ok, false);
-  assert.match(B.balance("Xx -> H2").reason, /not in my table/);
+  assert.match(B.balance("Xx -> H2").reason, /ليس في جدولي/);
 });
 
 test("the coefficients really do conserve every element", () => {
